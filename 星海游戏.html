@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>星海游戏 · 星辰G字标 | Startsea:Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: #000000; /* 纯黑背景 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Microsoft YaHei', 'PingFang SC', 
+                         'Helvetica Neue', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* 主容器：垂直居中布局，优雅紧凑 */
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.8rem;
+        }
+
+        /* ========= 白色四角星 + 内部黑色字母G 的复合图形 ========= */
+        .star-g-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+            transition: filter 0.3s ease;
+        }
+
+        /* 白色四角星 (实心纯白，饱满有力) */
+        .white-star {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            clip-path: polygon(
+                50% 0%, 
+                61% 35%, 
+                100% 50%, 
+                61% 65%, 
+                50% 100%, 
+                39% 65%, 
+                0% 50%, 
+                39% 35%
+            );
+            z-index: 1;
+            transition: transform 0.2s ease;
+        }
+
+        /* 黑色大写字母 G，位于四角星正中央，粗重有力，完美嵌合 */
+        .letter-g {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            color: #000000;
+            font-family: 'Montserrat', 'Poppins', 'Segoe UI', 'Impact', 'Arial Black', sans-serif;
+            font-weight: 900;
+            font-size: 55px;
+            text-align: center;
+            line-height: 1;
+            letter-spacing: -2px;
+            /* 微调让G视觉居中 */
+            margin-top: 4px;
+            text-shadow: none;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        /* 为了更加精致，增加一点星形悬浮微光，鼠标悬停时轻微放大 */
+        .star-g-wrapper:hover {
+            filter: drop-shadow(0 0 14px rgba(255,255,255,0.6));
+        }
+        .star-g-wrapper:hover .white-star {
+            transform: scale(1.02);
+        }
+
+        /* 底部文字区域：星海游戏 + 英文副标题 */
+        .title-main {
+            color: #ffffff;
+            font-size: clamp(2rem, 8vw, 2.6rem);
+            font-weight: 800;
+            font-family: 'Segoe UI', 'Poppins', 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', sans-serif;
+            letter-spacing: 6px;
+            text-align: center;
+            text-shadow: 0 0 6px rgba(255,255,255,0.3);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .title-sub {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+            font-weight: 400;
+            font-family: 'Segoe UI', 'Poppins', 'Courier New', monospace;
+            letter-spacing: 2px;
+            text-align: center;
+            text-transform: uppercase;
+            background: transparent;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            display: inline-block;
+            padding-top: 8px;
+            margin-top: 4px;
+        }
+
+        /* 响应式适配：对于小屏幕，星标略微缩小，保持版面平衡 */
+        @media (max-width: 500px) {
+            .star-g-wrapper {
+                width: 130px;
+                height: 130px;
+            }
+            .letter-g {
+                font-size: 66px;
+                letter-spacing: -1px;
+            }
+            .title-main {
+                letter-spacing: 4px;
+            }
+            .title-sub {
+                letter-spacing: 1.5px;
+            }
+            .container {
+                gap: 1.4rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .star-g-wrapper {
+                width: 110px;
+                height: 110px;
+            }
+            .letter-g {
+                font-size: 56px;
+            }
+            .title-main {
+                font-size: 1.8rem;
+                letter-spacing: 3px;
+            }
+            .title-sub {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* 可选附加：增加极简的星芒微光背景粒子，提升“星海”氛围但不干扰主体 */
+        .bg-glimmer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0) 80%);
+        }
+    </style>
+</head>
+<body>
+<div class="bg-glimmer"></div>
+<div class="container">
+    <!-- 核心标志：白色四角星内嵌黑色大写G -->
+    <div class="star-g-wrapper">
+        <div class="white-star"></div>
+        <div class="letter-g">G</div>
+    </div>
+    
+    <!-- 底端文字：星海游戏 以及 英文副标题 -->
+    <div>
+        <div class="title-main">星海游戏</div>
+        <div class="title-sub">Startsea:Game</div>
+    </div>
+</div>
+</body>
+</html>

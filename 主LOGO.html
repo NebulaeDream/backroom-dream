@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>NebulaeDream工作室 · 版权声明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* 避免文字/图形被误选，干净 */
+        }
+
+        body {
+            background-color: #000000; /* 纯黑背景 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Microsoft YaHei', 'PingFang SC', 
+                         'Helvetica Neue', 'Noto Sans CJK SC', system-ui, -apple-system, 
+                         BlinkMacSystemFont, 'Roboto', sans-serif;
+            margin: 0;
+            padding: 16px;      /* 确保极端小屏下四周有安全边距 */
+        }
+
+        /* 主容器 — 更紧凑的整体布局，避免内容溢出 */
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;    /* 整体最大宽度限制，避免过于分散 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.6rem;         /* 星形区域与文字间距合理缩小，更紧凑 */
+        }
+
+        /* ---------- 空心方框 + 内部四角星 区域 (整体缩小) ---------- */
+        .symbol-area {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 轻微缩放过渡不影响整体尺寸 */
+        }
+
+        /* 白色空心方框 — 加粗边框 (原本3px → 加粗到5px) 且尺寸缩小 */
+        .hollow-box {
+            width: 140px;        /* 从200px缩小到140px，整体更精致 */
+            height: 140px;
+            border: 5px solid #ffffff;   /* 加粗白边，醒目干净 */
+            background-color: transparent; /* 保持空心透明 */
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+            transition: box-shadow 0.2s ease;
+        }
+
+        /* 四角星 — 等比缩小，依然位于方框中心，纯白实心 */
+        .four-point-star {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;          /* 原90px → 64px，对应缩小比例，与140px方框协调 */
+            height: 64px;
+            background-color: #ffffff;
+            /* 经典四角星 clip-path (对称四芒星，上下左右尖角) */
+            clip-path: polygon(
+                50% 0%,          /* 上顶点 */
+                61% 35%,        /* 右上内凹过渡 */
+                100% 50%,       /* 右顶点 */
+                61% 65%,        /* 右下内凹 */
+                50% 100%,       /* 下顶点 */
+                39% 65%,        /* 左下内凹 */
+                0% 50%,         /* 左顶点 */
+                39% 35%         /* 左上内凹 */
+            );
+            filter: drop-shadow(0 0 1.5px rgba(255,255,255,0.6));
+            will-change: transform;
+        }
+
+        /* 悬停微光，提升精致感，不破坏设计要求 */
+        .symbol-area:hover .hollow-box {
+            box-shadow: 0 0 10px rgba(255,255,255,0.3);
+            border-color: #ffffff;
+        }
+        .symbol-area:hover .four-point-star {
+            filter: drop-shadow(0 0 3px #ffffff);
+        }
+
+        /* 底部白色大字 — 完全在屏幕内，利用换行和响应式，避免溢出屏幕外 */
+        .copyright-text {
+            color: #ffffff;
+            font-size: clamp(1rem, 5vw, 1.45rem);  /* 默认大字但保证小屏缩小，不跑出边界 */
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-align: center;
+            line-height: 1.4;
+            text-shadow: 0 0 2px rgba(255,255,255,0.2);
+            word-break: keep-all;   /* 避免不合适的英文截断，中文合理折行 */
+            white-space: normal;     /* 允许自动折行，确保任何宽度下文字都在屏幕内 */
+            max-width: 94vw;         /* 保护性约束，防止极端情况溢出 */
+            margin: 0 auto;
+            padding: 0 6px;
+        }
+
+        /* 针对手机小屏（例如宽度≤480px）再微调间距与方框大小，保证完全可见且美观 */
+        @media (max-width: 480px) {
+            .container {
+                gap: 1.4rem;
+            }
+            .hollow-box {
+                width: 120px;
+                height: 120px;
+                border-width: 4.5px;   /* 略加粗保持视觉但比例协调 */
+            }
+            .four-point-star {
+                width: 54px;
+                height: 54px;
+            }
+            .copyright-text {
+                font-size: clamp(0.9rem, 4.8vw, 1.2rem);
+                font-weight: 600;
+                line-height: 1.45;
+                letter-spacing: 0.01em;
+            }
+        }
+
+        /* 针对极小设备 (≤360px) 进一步保障内容完全在视口内 */
+        @media (max-width: 360px) {
+            .hollow-box {
+                width: 104px;
+                height: 104px;
+                border-width: 4px;
+            }
+            .four-point-star {
+                width: 48px;
+                height: 48px;
+            }
+            .container {
+                gap: 1.2rem;
+            }
+            .copyright-text {
+                font-size: 0.9rem;
+                padding: 0 4px;
+            }
+        }
+
+        /* 针对横屏或极端高度，保证垂直居中且不跑偏 */
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                padding: 12px;
+            }
+            .container {
+                gap: 0.8rem;
+            }
+            .hollow-box {
+                width: 100px;
+                height: 100px;
+                border-width: 4px;
+            }
+            .four-point-star {
+                width: 45px;
+                height: 45px;
+            }
+            .copyright-text {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* 平滑入场动画 (仅视觉点缀，无干扰) */
+        @keyframes softAppear {
+            0% {
+                opacity: 0.9;
+                transform: scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .symbol-area {
+            animation: softAppear 0.4s ease-out;
+        }
+        .copyright-text {
+            animation: softAppear 0.45s ease-out;
+        }
+
+        /* 确保空心框+星形在任何设备都不超出视口边界 */
+        .symbol-area {
+            max-width: 90vw;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 白色空心方框（加粗边框） + 内部白色四角星 -->
+    <div class="symbol-area">
+        <!-- 白色空心方框：border加粗至5px，尺寸整体缩小至140*140，背景透明 -->
+        <div class="hollow-box" aria-label="白色空心方框，加粗边框"></div>
+        <!-- 白色四角星：经典clip-path星形，纯白 -->
+        <div class="four-point-star" aria-label="白色四角星"></div>
+    </div>
+    <!-- 底部白色大字声明，确保在任何屏幕均完全可见，不会溢出屏幕外 -->
+    <div class="copyright-text">
+        NebulaeDream工作室出品，未经允许，禁止二创或盗用
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>代码人生 · 静态横向平板LOGO | NebulaeDream工作室</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: #000000; /* 纯黑背景 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Monaco', 'Courier New', 'Fira Code', 'JetBrains Mono', 
+                         'Microsoft YaHei', 'PingFang SC', monospace, system-ui;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* 主容器：垂直居中，整体紧凑 */
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.4rem;    /* 平板与文字间距紧凑 */
+        }
+
+        /* ========= 横向平板造型：尺寸缩小（宽360，高200），白色线条+几何图形 ========= */
+        .tablet {
+            position: relative;
+            width: 360px;      /* 缩小后的横向平板，比例舒适 */
+            height: 200px;     /* 高度相应缩小，保持扁平感 */
+            background: transparent;
+            border: 2.5px solid #ffffff;   /* 白色边框勾勒平板主体，加一点粗凸显线条 */
+            border-radius: 20px;            /* 圆润平板边角 */
+            box-shadow: 0 0 0 1.5px rgba(255,255,255,0.15), 0 6px 16px rgba(0,0,0,0.5);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+
+        /* 平板内部区域：纯黑打底 + 静态密集代码矩阵 */
+        .code-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;  /* 纯黑内部打底 */
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* 静态代码容器：使用网格布局或绝对定位的字符矩阵，保证密密麻麻且静态不闪烁 */
+        .static-code {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            color: rgba(210, 230, 255, 0.9);  /* 淡白蓝光，白色系科技感，不抢四角星 */
+            font-family: 'Fira Code', 'Monaco', 'Courier New', monospace;
+            font-weight: 400;
+            line-height: 1.2;
+            white-space: pre;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+            padding: 6px 8px;
+        }
+
+        /* 白色线条&几何图形装饰：加强平板造型，增强科技线条感（静态几何装饰） */
+        .geo-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            pointer-events: none;
+        }
+        /* 顶部装饰点（类似摄像头区域）白色线条几何元素 */
+        .geo-lines::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 20px;
+            opacity: 0.8;
+        }
+        /* 底部几何装饰线条 */
+        .geo-lines::after {
+            content: "";
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            width: 32px;
+            height: 2px;
+            background: #ffffff;
+            border-radius: 4px;
+            opacity: 0.6;
+        }
+        /* 侧边几何按钮 (横向平板的侧面装饰) */
+        .side-button-top {
+            position: absolute;
+            right: -7px;
+            top: 40px;
+            width: 4px;
+            height: 22px;
+            background: #ffffff;
+            border-radius: 2px;
+            opacity: 0.8;
+            z-index: 4;
+        }
+        .side-button-bottom {
+            position: absolute;
+            right: -7px;
+            top: 78px;
+            width: 4px;
+            height: 20px;
+            background: #ffffff;
+            border-radius: 2px;
+            opacity: 0.7;
+            z-index: 4;
+        }
+        /* 左侧装饰线条（增加几何感） */
+        .left-deco {
+            position: absolute;
+            left: -5px;
+            top: 60px;
+            width: 3px;
+            height: 28px;
+            background: #ffffff;
+            border-radius: 2px;
+            opacity: 0.6;
+            z-index: 4;
+        }
+        /* 平板背部微小几何菱形点缀 */
+        .geo-corner {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            width: 14px;
+            height: 14px;
+            border-left: 2px solid rgba(255,255,255,0.7);
+            border-bottom: 2px solid rgba(255,255,255,0.7);
+            z-index: 4;
+            border-radius: 2px;
+        }
+        
+        /* 顶部听筒短线装饰 */
+        .speaker-grill {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 2.5px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 4px;
+            z-index: 4;
+        }
+
+        /* 白色四角星：位于平板正中央，纯白实心醒目，覆盖在静态代码之上 */
+        .white-star {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;        /* 相对于缩小后的平板比例协调 */
+            height: 80px;
+            background-color: #ffffff;
+            z-index: 20;
+            clip-path: polygon(
+                50% 0%, 
+                61% 35%, 
+                100% 50%, 
+                61% 65%, 
+                50% 100%, 
+                39% 65%, 
+                0% 50%, 
+                39% 35%
+            );
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.9));
+            transition: transform 0.2s ease, filter 0.2s;
+            pointer-events: none;
+        }
+
+        /* 交互光效（仅悬停发光，但内容保持静态） */
+        .tablet:hover {
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.3), 0 8px 20px rgba(0,0,0,0.6);
+        }
+        .tablet:hover .white-star {
+            filter: drop-shadow(0 0 8px #ffffff);
+            transform: translate(-50%, -50%) scale(1.02);
+        }
+
+        /* 底部白色方块字：代码人生 (白色大字，方块感设计，静态) */
+        .logo-text {
+            color: #ffffff;
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            font-weight: 900;
+            font-family: 'Segoe UI', 'Poppins', 'Microsoft YaHei', 'PingFang SC', 'Courier New', monospace;
+            letter-spacing: 6px;
+            text-align: center;
+            text-shadow: 0 0 4px rgba(255,255,255,0.3);
+            word-break: keep-all;
+            white-space: nowrap;
+        }
+
+        /* 针对超小屏幕做进一步缩小，确保平板始终完整显示不溢出 */
+        @media (max-width: 480px) {
+            .tablet {
+                width: 300px;
+                height: 168px;
+                border-width: 2px;
+                border-radius: 18px;
+            }
+            .white-star {
+                width: 34px;
+                height: 34px;
+            }
+            .logo-text {
+                letter-spacing: 4px;
+                font-size: 1.2rem;
+                white-space: normal;
+            }
+            .container {
+                gap: 1.2rem;
+            }
+            .static-code {
+                font-size: 9px;
+                line-height: 1.25;
+            }
+            .geo-lines::before {
+                width: 40px;
+                height: 2.5px;
+                top: 8px;
+            }
+            .speaker-grill {
+                width: 55px;
+                top: 11px;
+            }
+            .side-button-top {
+                top: 32px;
+                height: 18px;
+            }
+            .side-button-bottom {
+                top: 62px;
+                height: 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .tablet {
+                width: 260px;
+                height: 146px;
+                border-radius: 16px;
+            }
+            .white-star {
+                width: 30px;
+                height: 30px;
+            }
+            .logo-text {
+                font-size: 1rem;
+                letter-spacing: 3px;
+            }
+            .static-code {
+                font-size: 8px;
+                line-height: 1.2;
+                padding: 4px 6px;
+            }
+            .geo-corner {
+                width: 10px;
+                height: 10px;
+                bottom: 8px;
+                left: 8px;
+            }
+        }
+
+        /* 确保平板内字符密密麻麻且不溢出 */
+        .static-code pre {
+            margin: 0;
+            font-family: inherit;
+            font-size: inherit;
+            line-height: inherit;
+            display: inline-block;
+            width: 100%;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 横向平板造型: 白色线条+几何装饰，内部纯黑代码背景+静态密集代码+白色四角星 -->
+    <div class="tablet">
+        <!-- 纯黑打底的静态代码区 (密密麻麻的代码字符) -->
+        <div class="code-screen">
+            <div class="static-code" id="codeGrid"></div>
+        </div>
+        <!-- 白色几何线条装饰组 (提升平板轮廓感，静态装饰) -->
+        <div class="geo-lines"></div>
+        <div class="side-button-top"></div>
+        <div class="side-button-bottom"></div>
+        <div class="left-deco"></div>
+        <div class="geo-corner"></div>
+        <div class="speaker-grill"></div>
+        <!-- 中心白色四角星 -->
+        <div class="white-star"></div>
+    </div>
+    <!-- 底下白色方块字: 代码人生 -->
+    <div class="logo-text">代码人生</div>
+</div>
+
+<script>
+    (function() {
+        // 生成静态的“密密麻麻的代码”矩阵 —— 完全静态，不消耗动画，看起来像高密度的代码平面
+        const container = document.getElementById('codeGrid');
+        if (!container) return;
+
+        // 获取平板实际渲染尺寸 (根据CSS实时宽高)
+        const tabletElement = document.querySelector('.tablet');
+        
+        function generateStaticCode() {
+            if (!tabletElement || !container) return;
+            const rect = tabletElement.getBoundingClientRect();
+            let width = rect.width;
+            let height = rect.height;
+            
+            // 防御性编程：若宽高为0则稍后重试
+            if (width === 0 || height === 0) {
+                setTimeout(generateStaticCode, 50);
+                return;
+            }
+            
+            // 根据平板内尺寸动态计算字符网格 (保证字符密密麻麻填满)
+            // 根据宽度和高度估算可容纳的字符行列数 (使用等宽字体)
+            // 我们模拟一个超高密度的代码矩阵，看起来像塞满了代码片段
+            const baseFontSize = Math.max(8, Math.min(12, Math.floor(width / 32)));
+            container.style.fontSize = baseFontSize + 'px';
+            container.style.lineHeight = (baseFontSize * 1.2) + 'px';
+            
+            // 预估每行可容纳字符数（英文等宽字体下，宽度比例约0.6倍字体大小）
+            const charWidth = baseFontSize * 0.6;
+            const rowHeight = baseFontSize * 1.25;
+            let cols = Math.floor(width / charWidth);
+            let rows = Math.floor(height / rowHeight);
+            
+            // 确保至少产生30列×20行，让代码显得极其密集
+            cols = Math.max(28, cols);
+            rows = Math.max(16, rows);
+            
+            // 丰富的字符集：包含数字、大小写字母、常见运算符、括号等，模拟真正的代码
+            const codeSet = "01abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+{}[]:;<>,.?/~\\|=+-*/";
+            function getRandomCodeChar() {
+                return codeSet.charAt(Math.floor(Math.random() * codeSet.length));
+            }
+            
+            // 生成密集矩阵，每一行都是一个代码字符串，视觉上像是真正的代码片段
+            let matrixHtml = '';
+            // 为了增加“代码感”，偶尔加入一些缩进和符号，让人看起来就像密密麻麻的真实代码
+            for (let row = 0; row < rows; row++) {
+                let lineChars = [];
+                // 随机决定这行是否增加类似缩进的空格（更显代码气质）
+                let hasIndent = Math.random() > 0.7;
+                if (hasIndent) {
+                    let indentSize = Math.floor(Math.random() * 4) + 1;
+                    for (let i = 0; i < indentSize; i++) lineChars.push(' ');
+                }
+                for (let col = 0; col < cols; col++) {
+                    // 使代码更贴近真实：偶尔加入一些常见的编程关键词组合（但只是单个字符风格，密集最重要）
+                    let char = getRandomCodeChar();
+                    // 增加一些伪代码风格：随机插入空格和符号，让视觉更丰富，但总体依然密密麻麻
+                    if (Math.random() > 0.92 && col > 2 && col < cols-2) {
+                        char = ' ' + char;
+                    }
+                    lineChars.push(char);
+                }
+                // 行末可添加注释风格随机符号（增加真实感）
+                if (Math.random() > 0.85) {
+                    lineChars.push(';');
+                }
+                let lineText = lineChars.join('');
+                // 再加一层随机替换让代码更乱更密集（视觉上满当当）
+                if (Math.random() > 0.7) {
+                    lineText = lineText.replace(/[a-z]/g, () => getRandomCodeChar());
+                }
+                matrixHtml += `<div style="white-space: pre; font-family: inherit;">${escapeHtml(lineText)}</div>`;
+            }
+            
+            // 为了让平板内部更加密密麻麻，额外生成第二层浮动代码行（叠加效果感）-> 适当添加额外字符层叠背景
+            // 但为了避免DOM过重，我们在原有网格基础上再增加一些乱序span? 或者直接在现有矩阵后增加更多字符行，提高密度
+            // 但我们直接让上面的行列已经非常密集，且通过CSS保证填满整个屏幕，已经达到“密密麻麻”效果。
+            // 再额外渲染一些伪随机字符叠加层？不用，现有rows * cols 已经多达几百甚至上千字符，完全足够。
+            container.innerHTML = matrixHtml;
+            
+            // 附加：为了防止边缘留白，让内部容器完全填充
+            container.style.width = '100%';
+            container.style.height = '100%';
+            container.style.overflow = 'hidden';
+        }
+        
+        // 简单的防XSS辅助
+        function escapeHtml(str) {
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+                return c;
+            });
+        }
+        
+        // 监听平板尺寸变化，重新生成静态代码密度（因为响应式下宽高改变需要重新填充更合适的字符阵列）
+        let resizeTimer;
+        function handleResize() {
+            if (resizeTimer) clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                generateStaticCode();
+            }, 100);
+        }
+        
+        // 初始化生成并监听变化
+        if (tabletElement) {
+            // 初次生成，稍微延迟确保布局稳定
+            window.addEventListener('load', () => {
+                generateStaticCode();
+            });
+            // 监听窗口大小改变重新生成
+            window.addEventListener('resize', handleResize);
+            // 使用 ResizeObserver 精确监听平板容器尺寸变化 (针对旋转或父容器变化)
+            const resizeObserver = new ResizeObserver(() => {
+                generateStaticCode();
+            });
+            resizeObserver.observe(tabletElement);
+        } else {
+            generateStaticCode();
+        }
+    })();
+</script>
+</body>
+</html>
